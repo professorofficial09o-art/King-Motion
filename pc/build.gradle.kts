@@ -48,7 +48,7 @@ tasks.matching { it.name == "compileKotlin" }.configureEach { dependsOn(generate
 
 val toolVerificationOff = findProperty("toolVerificationOff")?.toString() == "true"
 val testerBuild = findProperty("testerBuild")?.toString() == "true"
-val macAppName = if (testerBuild) "AbsentMotion Tester" else "AbsentMotion"
+val macAppName = if (testerBuild) "KING MOTION Tester" else "KING MOTION"
 if (toolVerificationOff && gradle.startParameter.taskNames.any { name -> listOf("createDistributable", "package", "installMac", "Ampack", "setupStub", "createRelease").any { name.contains(it, ignoreCase = true) } }) {
     throw GradleException("toolVerificationOff is for ./gradlew run only: packaged builds always check tool signatures")
 }
@@ -127,7 +127,7 @@ compose.desktop {
         mainClass = "app.absentmotion.pc.MainKt"
         nativeDistributions {
             if (!isWindows) targetFormats(if (isMac) org.jetbrains.compose.desktop.application.dsl.TargetFormat.Dmg else org.jetbrains.compose.desktop.application.dsl.TargetFormat.Deb)
-            packageName = if (isMac) macAppName else "AbsentMotion"
+            packageName = if (isMac) macAppName else "KING MOTION"
             packageVersion = rootDir.resolve("../version.properties").readLines().first { it.startsWith("versionName=") }.substringAfter('=').trim()
             jvmArgs += gcFlags + "-Dapple.awt.application.name=$macAppName"
             if (isMac && macArch == null) jvmArgs += "-XX:SharedArchiveFile=\$APPDIR/app.jsa"
@@ -144,7 +144,7 @@ compose.desktop {
                 fileAssociation("application/x-absentmotion-project", "amproj", "AbsentMotion project")
                 fileAssociation("text/xml", "xml", "AbsentMotion scene")
             }
-            if (!isMac) vendor = "AbsentMotion"
+            if (!isMac) vendor = "KING MOTION"
             windows {
                 iconFile.set(file("../windows/AbsentMotion.ico"))
             }
@@ -176,7 +176,7 @@ val prepareResources = tasks.register<Sync>("prepareResources") {
 tasks.matching { it.name == "createDistributable" || it.name.startsWith("prepareAppResources") }.configureEach { dependsOn(prepareResources) }
 tasks.matching { Regex("create(Release)?Distributable|package(Release)?(Dmg|Msi|Deb|Exe|Pkg|Rpm)").matches(it.name) }.configureEach { outputs.upToDateWhen { false } }
 val setupDir = layout.buildDirectory.dir("setup-stub")
-val setupNameArgs = if (testerBuild) arrayOf("-DefaultName", "AbsentMotion Tester", "-UpgradeCode", "{8E1D4C27-6B3A-4F95-A0C8-7D2E9B5F1A64}") else emptyArray()
+val setupNameArgs = if (testerBuild) arrayOf("-DefaultName", "KING MOTION Tester", "-UpgradeCode", "{8E1D4C27-6B3A-4F95-A0C8-7D2E9B5F1A64}") else emptyArray()
 val appVersion = rootDir.resolve("../version.properties").readLines().first { it.startsWith("versionName=") }.substringAfter('=').trim()
 val setupStub = tasks.register<Exec>("setupStub") {
     onlyIf { isWindows }

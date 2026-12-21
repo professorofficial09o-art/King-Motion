@@ -33,7 +33,7 @@ val syncPcStandins = tasks.register<Sync>("syncPcStandins") {
     filesMatching(listOf("export/DeskExportStore.kt", "export/DeskVideoExport.kt")) {
         filter {
             it.replace("val root = base.resolve(AppFolder)", "val root = base")
-                .replace("return if (local.startsWith(\"/\")) local else \"~/\$local\"", "return \"AbsentMotion/Exports\"")
+                .replace("return if (local.startsWith(\"/\")) local else \"~/\$local\"", "return \"KING MOTION/Exports\"")
                 .replace("absoluteFile.parentFile.", "absoluteFile.parentFile!!.")
                 .replace("temp.absoluteFile.parentFile.let", "temp.absoluteFile.parentFile!!.let")
                 .replace("File(System.getProperty(\"user.home\"))", "File(System.getProperty(\"user.home\").orEmpty())")

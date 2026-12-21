@@ -25,6 +25,10 @@
 	<true/>
 	<key>UIFileSharingEnabled</key>
 	<true/>
+	<key>CFBundleDisplayName</key>
+	<string>KING MOTION</string>
+	<key>CFBundleName</key>
+	<string>KING MOTION</string>
 	<key>PHPhotoLibraryPreventAutomaticLimitedAccessAlert</key>
 	<true/>
 	<key>NSAppleMusicUsageDescription</key>
@@ -41,7 +45,7 @@
 	<array>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>AbsentMotion project</string>
+			<string>KING MOTION project</string>
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>LSHandlerRank</key>
@@ -87,7 +91,7 @@
 			<key>UTTypeIdentifier</key>
 			<string>app.absentmotion.project</string>
 			<key>UTTypeDescription</key>
-			<string>AbsentMotion project</string>
+			<string>KING MOTION project</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.zip-archive</string>
@@ -108,7 +112,7 @@
 			<key>UTTypeIdentifier</key>
 			<string>app.absentmotion.effects</string>
 			<key>UTTypeDescription</key>
-			<string>AbsentMotion effect pack</string>
+			<string>KING MOTION effect pack</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
@@ -127,7 +131,7 @@
 			<key>UTTypeIdentifier</key>
 			<string>app.absentmotion.backup</string>
 			<key>UTTypeDescription</key>
-			<string>AbsentMotion backup</string>
+			<string>KING MOTION backup</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>
