@@ -34,8 +34,8 @@ open the run and download the `king-motion-android-apk` artifact. Extract the
 APK on your phone and install it. This build requires Android 13 or newer.
 
 The workflow produces a debug-signed APK for testing. A later workflow run
-uses a different temporary signing key, so uninstall the older build before
-installing a newly built APK.
+uses a different temporary signing key, so export or back up projects before
+uninstalling an older build to install a newly built APK.
 
 KING MOTION is a free, open-source alternative to CapCut and Alight Motion: a motion graphics, animation and video
 editor for Android phones, tablets and Chromebooks, iPhone and iPad, and Mac, Windows and Linux computers. Everything runs on your device and it works without
