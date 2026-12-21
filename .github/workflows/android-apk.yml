@@ -41,21 +41,21 @@ jobs:
           rm -rf third_party/whisper.cpp/models third_party/whisper.cpp/examples third_party/whisper.cpp/bindings third_party/ncnn/examples third_party/ncnn/benchmark third_party/ncnn/python third_party/ncnn/images
           echo 'org.gradle.java.home=/usr/lib/jvm/java-21-openjdk-amd64' >> gradle.properties
 
-      - name: Build Skia
-        run: tools/build_skia.sh
+      - name: Build Skia for Android 8+
+        run: tools/build_skia.sh compat
 
-      - name: Build signed debug APK
+      - name: Build compatible debug APK
         run: |
-          ./gradlew :app:assembleFossDebug --no-daemon
-          APK="$(find android/build/outputs/apk/foss/debug -maxdepth 1 -name '*.apk' -print -quit)"
+          ./gradlew :app:assembleCompatDebug --no-daemon
+          APK="$(find android/build/outputs/apk/compat/debug -maxdepth 1 -name '*.apk' -print -quit)"
           test -n "$APK"
           "$ANDROID_HOME/build-tools/37.0.0/apksigner" verify --verbose "$APK"
-          python3 tools/api_floor.py "$APK"
+          python3 tools/api_floor.py --min 26 "$APK"
 
-      - name: Upload APK
+      - name: Upload Android 8+ APK
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: king-motion-android-apk
-          path: android/build/outputs/apk/foss/debug/*.apk
+          name: king-motion-android-8-plus-apk
+          path: android/build/outputs/apk/compat/debug/*.apk
           if-no-files-found: error
           retention-days: 30

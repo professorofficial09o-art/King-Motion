@@ -30,8 +30,10 @@
 This repository builds a signed Android APK with GitHub Actions. Open
 [Actions](https://github.com/professorofficial09o-art/King-Motion/actions/workflows/android-apk.yml),
 select **Build Android APK**, and start the workflow on `main`. When it finishes,
-open the run and download the `king-motion-android-apk` artifact. Extract the
-APK on your phone and install it. This build requires Android 13 or newer.
+open the run and download the `king-motion-android-8-plus-apk` artifact. Extract
+the APK on your phone and install it. This Compatible build supports Android 8
+and newer; some advanced AI features are only available in the Android 13+
+version.
 
 The workflow produces a debug-signed APK for testing. A later workflow run
 uses a different temporary signing key, so export or back up projects before
